@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --foreground: #14181f;
+  --muted: #5b6472;
+  --border: #e4e7ec;
+  --primary: #10b981;
+  --primary-strong: #059669;
+  --accent: #6366f1;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+}
+
+.dark {
+  --background: #0b0f14;
+  --surface: #131a22;
+  --surface-2: #1a232e;
+  --foreground: #eef2f6;
+  --muted: #95a1b2;
+  --border: #243040;
+  --primary: #34d399;
+  --primary-strong: #10b981;
+  --accent: #818cf8;
+  --warn: #fbbf24;
+  --danger: #f87171;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-accent: var(--accent);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.85); }
+  70% { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer-bar {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes float-pulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.anim-slide-up { animation: slide-up 0.4s ease both; }
+.anim-pop { animation: pop-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.anim-toast { animation: toast-in 0.3s ease both; }
+.anim-float { animation: float-pulse 2.4s ease-in-out infinite; }
+
+.progress-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    var(--primary-strong) 35%,
+    #6ee7b7 50%,
+    var(--primary-strong) 65%,
+    var(--primary) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-bar 2.2s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+input[type="range"] {
+  accent-color: var(--primary);
+}
